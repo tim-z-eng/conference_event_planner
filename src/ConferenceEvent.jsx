@@ -13,7 +13,7 @@ const ConferenceEvent = () => {
     const dispatch = useDispatch();
     const remainingAuditoriumQuantity = 3 - venueItems.find(item => item.name === "Auditorium Hall (Capacity:200)").quantity;
     const avItems = useSelector((state) => state.av);
-    const mealsItem = useSelector((state) => state.mealsItem);
+    const mealsItems = useSelector((state) => state.meals);
     
     const handleToggleItems = () => {
         console.log("handleToggleItems called");
@@ -41,7 +41,7 @@ const ConferenceEvent = () => {
     };
 
     const handleMealSelection = (index) => {
-       const item = mealsItem[index];
+       const item = mealsItems[index];
        if (item.selected && item.type === "mealForPeople") {
         const newNumberOfPeople = item.selected ? numberOfPeople : 0;
         dispatch(toggleMealSelection(index, newNumberOfPeople));
@@ -72,7 +72,7 @@ const ConferenceEvent = () => {
         } else if (section === "meals") {
             mealsItems.forEach((item) => {
                 if (item.selected) {
-                item.cost * numberOfPeople;
+                totalCost = item.cost * numberOfPeople;
                 }
             });
         }
@@ -212,7 +212,6 @@ const ConferenceEvent = () => {
                                 </div>
 
                                 <div className="input-container venue_selection">
-                                    <div className="input-container venue_selection">
                                         <label htmlFor="numberOfPeople"><h3>Number of People:</h3></label>
                                         <input type="number" className="input_box5" id="numberOfPeople" value={numberOfPeople}
                                         onChange={(e) => {
@@ -226,7 +225,6 @@ const ConferenceEvent = () => {
                                     }}
                                             min="1"
                                         />
-                                    </div>
 
                                 </div>
                                 <div className="meal_selection">
